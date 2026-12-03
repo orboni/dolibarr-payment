@@ -42,7 +42,7 @@ class InterfaceOrboniTriggers extends DolibarrTriggers
 		$this->name = preg_replace('/^Interface/i', '', get_class($this));
 		$this->family = 'interface';
 		$this->description = 'Orboni: closes the payment pages of a cancelled or deleted invoice or order.';
-		$this->version = '1.0.0';
+		$this->version = '1.0.1';
 		$this->picto = 'orboni@orboni';
 	}
 

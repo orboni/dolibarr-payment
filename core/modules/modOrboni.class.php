@@ -52,7 +52,7 @@ class modOrboni extends DolibarrModules
 		$this->editor_name = 'Orboni';
 		$this->editor_url = 'https://orboni.com';
 		// Keep in step with OrboniApi::version().
-		$this->version = '1.0.0';
+		$this->version = '1.0.1';
 		$this->const_name = 'MAIN_MODULE_'.strtoupper($this->name);
 		$this->picto = 'orboni@orboni';
 

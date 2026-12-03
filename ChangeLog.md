@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- A payment on its way or held for your review is read back for its whole 14 days, also when a read-back fails after the third day. Before, one read-back that failed then ended the watch, and a payment that became final or that you accepted afterwards was not recorded without its webhook.
+
 ## 1.0.0
 
 - "Pay with crypto" on Dolibarr's online payment page for invoices and orders, through Orboni's payment page.

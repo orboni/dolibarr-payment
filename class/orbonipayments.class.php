@@ -2068,7 +2068,9 @@ class OrboniPayments
 
 	/**
 	 * Another read-back soon, after one that could not be done; further apart the longer ago the page
-	 * ended, for three days. Then a step still unfinished is left to the merchant, said once.
+	 * ended, for three days, or for 14 while a payment is watched (watched()): a read that fails on the
+	 * fifth day must not end the watch, since keepWatching() schedules only after a read that worked.
+	 * Then a step still unfinished is left to the merchant, said once.
 	 *
 	 * @param int $rowid Row id
 	 * @return void
@@ -2080,9 +2082,29 @@ class OrboniPayments
 		$since = $now - (int) $row['expires_at'];
 		if ($since < self::CHECK_AGAIN_DAYS * 86400) {
 			$this->addCheck($rowid, $now + self::backOff($since, 86400));
+		} elseif ($since < self::WATCH_DAYS * 86400 && $this->watched($row)) {
+			$this->addCheck($rowid, $now + self::backOff($since, self::WATCH_LONGEST * 60));
 		} elseif (self::unfinished($row)) {
 			$this->sayGaveUp($row);
 		}
+	}
+
+	/**
+	 * A page of the row last read with money on its way, held for review or part paid while open, for a
+	 * document still waiting: what keepWatching() reads back for 14 days.
+	 *
+	 * @param array<string,mixed> $row Row
+	 * @return bool
+	 */
+	private function watched(array $row)
+	{
+		foreach ($row['states'] as $state) {
+			if (self::onItsWayState((string) $state)) {
+				return $this->waiting($this->document($row));
+			}
+		}
+
+		return false;
 	}
 
 	/**
