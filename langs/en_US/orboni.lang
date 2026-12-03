@@ -1,0 +1,146 @@
+# Copyright (C) 2026 Orboni <support@orboni.com>
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+
+#
+# The module
+#
+ModuleOrboniName = Orboni
+ModuleOrboniDesc = Crypto payments for invoices and orders through Orboni
+ModuleOrboniDescLong = Your customers pay invoices and orders in crypto (USDT, USDC, BTC, ETH and more) from Dolibarr's online payment page. The money goes straight to your own wallets, and Dolibarr records the payment by itself once it is final on the chain.
+Module210390Name = Orboni
+Module210390Desc = Crypto payments for invoices and orders through Orboni
+OrboniReadBacks = Orboni read-backs
+OrboniReadBacksComment = Reads back the Orboni payments that are due a check, so invoices and orders follow them even when a webhook is lost.
+PaymentTypeORBONI = Crypto (Orboni)
+PaymentTypeShortORBONI = Crypto (Orboni)
+
+#
+# The button and the links
+#
+OrboniPayButton = Pay with crypto
+OrboniPayButtonCoins = USDT, USDC, BTC, ETH and more
+OrboniPaymentLink = Online payment link
+OrboniInvoiceRef = Invoice %s
+OrboniOrderRef = Order %s
+OrboniDetailsFrom = %s from %s
+
+#
+# The settings
+#
+OrboniSetup = Orboni settings
+OrboniSetupIntro = Customers pay your invoices and orders in crypto from Dolibarr's online payment page. Set your wallets in the Orboni dashboard, then paste a secret key from its Developers page here.
+OrboniSecretKey = Secret key
+OrboniSecretKeyHelp = From the Orboni dashboard, Developers → API keys. A test key (sk_test_...) first; your live key (sk_live_...) when the test payment worked. Saving checks it with Orboni.
+OrboniSavedKeepEmpty = Saved: leave empty to keep it
+OrboniLiveKeySaved = Live key saved
+OrboniTestKeySaved = Test key saved
+OrboniForgetKey = Remove the secret key
+OrboniKeyForgotten = The secret key is removed: the crypto payment button is gone until a key is saved.
+OrboniWebhookUrl = Webhook address
+OrboniWebhookUrlHelp = In the Orboni dashboard, Developers → Webhooks, add an endpoint at this address with every event, or at least the checkout.session.* ones.
+OrboniWebhookSecret = Webhook signing secret
+OrboniWebhookSecretHelp = The endpoint's signing secret (whsec_...), shown by the dashboard when you add it.
+OrboniBankAccount = Bank account
+OrboniBankAccountHelp = Where crypto payments are recorded, as for any other payment. A separate account for them makes them easy to reconcile with your wallets.
+OrboniBankModuleOff = The Banks module is off: payments are recorded without a bank line.
+OrboniUserForActions = User recording payments
+OrboniUserForActionsHelp = Payments and their events are recorded as this user: the webhook and the customer's return come from no one signed in.
+OrboniDebugLog = Debug log
+OrboniDebugLogHelp = Write each step to %s. Errors are written there either way; keys and secrets never are.
+OrboniLastErrors = Last errors
+OrboniNoErrors = None.
+OrboniErrorKeyFormat = This is not an Orboni secret key: it starts with sk_live_ or sk_test_.
+OrboniErrorKeyRefused = Orboni refused this secret key. Copy it again from the dashboard, Developers → API keys.
+OrboniWarningKeyNotChecked = The key is saved, but Orboni could not be reached to check it (%s). The first payment checks it.
+OrboniErrorSecretFormat = This is not a webhook signing secret: it starts with whsec_.
+OrboniErrorBankAccount = Choose the bank account crypto payments are recorded on.
+OrboniNoteNoKey = No secret key yet: customers see no crypto payment button.
+OrboniNoteNoSecret = No webhook signing secret yet: payments are still recorded, from the customer's return and the scheduled read-backs, but later than with the webhook.
+OrboniNoteNoToken = Dolibarr has no online payment key (PAYMENT_SECURITY_TOKEN), so its payment links are not signed: customers see no crypto payment button until it has one.
+OrboniNoteNotUnique = Dolibarr signs every payment link with the same key, so anyone with one link can open any invoice's payment page: customers see no crypto payment button until each link has its own key. Payment links sent before, for any payment method, stop working and Dolibarr makes new ones.
+OrboniNoteCurrency = Your company's currency (%s) is not one Orboni takes a price in: customers see no crypto payment button.
+OrboniNoteNoBank = No bank account chosen: payments that arrive cannot be recorded until one is.
+OrboniNoteNoCron = The Scheduled jobs module is off: payments are read back only by the webhook and the customer's return. Switch it on and run Dolibarr's scheduled jobs every few minutes.
+OrboniMakeToken = Make a key
+OrboniTurnOnUnique = Give each link its own key
+
+#
+# The customer's pages
+#
+OrboniTheSeller = the seller
+OrboniPageInvalidTitle = Link not valid
+OrboniPageInvalid = This payment link is not valid.
+OrboniPageNothingTitle = Nothing to pay
+OrboniPageClosed = Nothing is waiting to be paid on this link any more.
+OrboniPageAmount = There is nothing to pay on this link.
+OrboniPageNotAvailableTitle = Crypto payment not available
+OrboniPageCurrency = Crypto payment is not available for %s.
+OrboniPageMinimumUsd = Crypto payments start at $1.00.
+OrboniPageMinimum = This amount is below the least that can be paid in crypto.
+OrboniPageMaximum = This amount is more than can be paid in crypto at once. Please contact %s.
+OrboniPageUnavailableTitle = Not available right now
+OrboniPageUnavailable = Crypto payment is not available right now. Please try again in a minute.
+OrboniPageBusyTitle = One moment
+OrboniPageBusy = This payment is being opened or checked right now. Please try again in a moment.
+OrboniPageMovingTitle = Payment on its way
+OrboniPageMoving = Your payment reached %s and is waiting for confirmations from the network, or for %s to review it. Please do not pay again: %s sees your payment and records it once it is final.
+OrboniPageReceivedTitle = Payment received
+OrboniPageReceived = Your payment arrived. %s records it shortly: you do not need to pay again.
+OrboniPagePaid = Thank you: this is paid, and nothing is left to pay on this link.
+OrboniPagePartPaidTitle = Part paid
+OrboniPagePartPaid = Part of your payment arrived before the payment page closed. Please contact %s about this payment before paying again: what you sent is not lost.
+OrboniPageArrived = Your payment for this has arrived, so there is nothing more to pay on this link. If %s still asks you for it, please contact them about this payment: what you sent is not lost.
+OrboniPageExpiredTitle = Not paid
+OrboniPageExpired = The payment page closed before a payment arrived. You can open a new one.
+OrboniPageCheckingTitle = Checking your payment
+OrboniPageChecking = Your payment could not be checked just now. Please try again in a minute.
+OrboniTryAgain = Try again
+OrboniPayAgain = Pay again
+OrboniCheckAgain = Check again
+
+#
+# Events on the invoice or order
+#
+OrboniNotePageOpened = Orboni payment page %s opened for %s.
+OrboniNotePaidWith = Paid with %s on %s (%s) through Orboni, session %s.
+OrboniNotePaid = Paid %s through Orboni, session %s.
+OrboniTestPayment = (test payment)
+OrboniPaidLate = It arrived after the payment page expired.
+OrboniNoteAmountMismatch = Orboni recorded a payment of %s on session %s, but this asks %s now. Check it before recording the payment by hand.
+OrboniNoteProcessing = A payment is on the chain and waiting for confirmations. It is recorded here by itself once it is final: at once with the webhook, otherwise at the next check (every few hours, for up to 14 days).
+OrboniNotePartPaid = Partly paid so far: %s of %s. The payment page asks the customer for the rest.
+OrboniNotePartPaidClosed = The payment page closed partly paid: %s of %s arrived in your wallet. Orboni will not record this payment: settle it with the customer. Record what arrived as a payment by hand, and the payment link then opens a new page for the rest; or send it back. Until something is recorded, the payment link asks the customer to contact you.
+OrboniNoteHeld = The money is in your wallet but held for your review in the Orboni dashboard (reason: %s). Accept it there and the payment is recorded here: at once with the webhook, otherwise at the next check (every few hours, for up to 14 days).
+OrboniNoteExpired = The Orboni payment page expired with nothing paid. This still waits: the customer can pay it again from its payment link.
+OrboniNoteByHand = Orboni received %s on session %s, but Dolibarr cannot record it by itself: %s Record the payment by hand, or send it back to the customer from your wallet.
+OrboniCannotRecordInvoice = invoice %s has %s left to pay, less than the %s paid.
+OrboniCannotRecordOrder = order %s is invoiced, and its invoices have %s left to pay, less than the %s paid.
+OrboniCannotRecordOrderTotal = order %s now totals %s, not the %s paid, so it was not invoiced.
+OrboniCannotRecordCurrencies = the invoices of order %s this payment would pay are in different currencies (%s), and one Dolibarr payment pays invoices of one currency.
+OrboniNoteReversed = Orboni reports that money which paid this left the chain (a reorganisation or a double spend); %s still counts as received. Its payment %s is deleted and the invoice waits for its payment again, until the Orboni dashboard shows it paid again.
+OrboniNoteReversedNothing = Orboni reports that money which paid this left the chain (a reorganisation or a double spend); %s still counts as received. No payment of this module records it, so nothing was deleted: check the invoice.
+OrboniNoteReversalBlocked = Orboni reports that money which paid this left the chain, but its payment %s could not be deleted: %s Delete it by hand (unreconcile its bank line first, or ask your accountant). The module tries again for three days, then leaves it to you.
+OrboniNoteReversedCredit = Orboni reports that money which paid this left the chain (a reorganisation or a double spend); %s still counts as received. Its payment %s paid down payment invoice %s, which Dolibarr has turned into a discount for the customer (perhaps used on another invoice already), and Dolibarr does not reopen such an invoice, so nothing was changed: settle it by hand, with a credit note or by asking the customer to pay again.
+OrboniReopenRefused = invoice %s could not be set back to unpaid (%s).
+OrboniNotePaidAgain = Orboni shows session %s paid in full again: the payment is recorded again.
+OrboniNoteExtra = More money arrived after this was paid: %s received in all. Orboni records a payment once; send the difference back from your wallet if the customer asks.
+OrboniNotePaidTwice = This was already paid, and another of its payment pages (%s) was paid as well: %s. Send it back to the customer from your wallet.
+OrboniNotePaidAnotherWay = A payment arrived on Orboni session %s (%s received) for this, which was already paid another way before this payment was recorded. Check whether the customer also paid another way before sending anything back.
+OrboniNoteLeftAlone = A payment arrived on Orboni session %s (%s received) for this, which is %s. It was left as it is: send the money back from your wallet, or record the payment by hand.
+OrboniStateDeleted = deleted
+OrboniStateDraft = a draft
+OrboniStateAbandoned = abandoned
+OrboniStateCancelled = cancelled
+OrboniStateBilled = billed already
+OrboniStateNotWaiting = not waiting for a payment
+OrboniNoteGaveUpPaying = Orboni shows session %s paid, but Dolibarr could not record the payment for three days (see the Orboni settings' last errors). The module no longer tries: record it by hand.
+OrboniNoteGaveUpReversing = Orboni reports that money which paid this on session %s left the chain, but Dolibarr could not delete its payment for three days (see the Orboni settings' last errors). The module no longer tries: delete it by hand.
+OrboniNotePageClosed = Its Orboni payment page %s is closed, so it can no longer be paid. A payment that still arrives on it is held for your review in the Orboni dashboard.
+OrboniNotePagesClosedIdle = Its Orboni payment pages still open with nothing paid (%s) are closed, since this no longer waits for a payment there. A payment that still arrives on one is held for your review in the Orboni dashboard.
+OrboniNotePageNotClosed = Its Orboni payment page %s could not be closed. Close it in the Orboni dashboard, so it cannot be paid.
+OrboniRefuseBusy = An Orboni payment for this is being opened or checked right now. Please try again in a moment.
+OrboniRefuseMoving = A crypto payment for this is on its way through Orboni, or is being recorded, so it cannot be cancelled, set back to draft or deleted now. It is recorded by itself once it is final.
